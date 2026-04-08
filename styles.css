@@ -1,0 +1,502 @@
+/* Reset and base styles */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+    min-height: 100vh;
+}
+
+/* Light mode colors */
+@media (prefers-color-scheme: light) {
+    body {
+        background-color: #f4f4f4;
+        color: #333;
+    }
+}
+
+/* Dark mode colors */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #121212;
+        color: #e0e0e0;
+    }
+}
+
+/* Grid layout */
+.app-container {
+    display: grid;
+    grid-template-columns: 250px 1fr; /* Fixed sidebar, fluid main */
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    background-color: #fff;
+    border-right: 1px solid #ddd;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+@media (prefers-color-scheme: dark) {
+    .sidebar {
+        background-color: #1e1e1e;
+        border-right: 1px solid #333;
+    }
+}
+
+/* Main content */
+.main {
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* Responsive: stack on small screens */
+@media (max-width: 768px) {
+    .app-container {
+        grid-template-columns: 1fr; /* Stack vertically */
+        grid-template-rows: auto 1fr;
+    }
+
+    .sidebar {
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .sidebar {
+            border-bottom: 1px solid #333;
+        }
+    }
+}
+
+/* Focus styles for buttons and links */
+button:focus,
+a:focus {
+    outline: 2px solid #007acc;
+    outline-offset: 2px;
+}
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* Additional button styles */
+button {
+    background-color: #007acc;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+button:hover {
+    background-color: #005a9e;
+}
+
+@media (prefers-color-scheme: dark) {
+    button {
+        background-color: #1e90ff;
+    }
+
+    button:hover {
+        background-color: #0066cc;
+    }
+}
+
+/* Link styles */
+a {
+    color: #007acc;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+@media (prefers-color-scheme: dark) {
+    a {
+        color: #1e90ff;
+    }
+}
+
+/* Modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 0;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+    .modal-content {
+        background-color: #1e1e1e;
+        color: #e0e0e0;
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+@media (prefers-color-scheme: dark) {
+    .modal-header {
+        border-bottom: 1px solid #333;
+    }
+}
+
+.modal-header h2 {
+    margin: 0;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #333;
+}
+
+@media (prefers-color-scheme: dark) {
+    .modal-close {
+        color: #e0e0e0;
+    }
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input[type="text"] {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+@media (prefers-color-scheme: dark) {
+    input[type="text"] {
+        background-color: #2e2e2e;
+        color: #e0e0e0;
+        border: 1px solid #555;
+    }
+}
+
+/* Deck list styles */
+#deck-list {
+    list-style: none;
+    padding: 0;
+}
+
+#deck-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+@media (prefers-color-scheme: dark) {
+    #deck-list li {
+        border-bottom: 1px solid #333;
+    }
+}
+
+.deck-actions button {
+    margin-left: 5px;
+}
+/* Search styles */
+.search-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+#card-search {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+@media (prefers-color-scheme: dark) {
+    #card-search {
+        background-color: #2e2e2e;
+        color: #e0e0e0;
+        border: 1px solid #555;
+    }
+}
+
+#match-count {
+    font-size: 0.9em;
+    color: #666;
+    white-space: nowrap;
+}
+
+@media (prefers-color-scheme: dark) {
+    #match-count {
+        color: #ccc;
+    }
+}
+
+.deck-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+/* Empty state styles */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #666;
+}
+
+@media (prefers-color-scheme: dark) {
+    .empty-state {
+        color: #ccc;
+    }
+}
+
+.empty-icon {
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+.empty-state h3 {
+    margin: 0 0 10px 0;
+    color: #333;
+}
+
+@media (prefers-color-scheme: dark) {
+    .empty-state h3 {
+        color: #e0e0e0;
+    }
+}
+
+.empty-state p {
+    margin: 0 0 20px 0;
+    font-size: 0.9em;
+}
+
+.empty-state button {
+    background-color: #007acc;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+.empty-state button:hover {
+    background-color: #005a9e;
+}
+
+@media (prefers-color-scheme: dark) {
+    .empty-state button {
+        background-color: #1e90ff;
+    }
+
+    .empty-state button:hover {
+        background-color: #0066cc;
+    }
+}
+
+/* Card flip animation */
+.card {
+    perspective: 1000px;
+    width: 300px;
+    height: 200px;
+    margin: 20px auto;
+    cursor: pointer;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.card.is-flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card-front {
+    background-color: #fff;
+    color: #333;
+}
+
+.card-back {
+    background-color: #f0f0f0;
+    color: #333;
+    transform: rotateY(180deg);
+}
+
+@media (prefers-color-scheme: dark) {
+    .card-front {
+        background-color: #2e2e2e;
+        color: #e0e0e0;
+    }
+
+    .card-back {
+        background-color: #1e1e1e;
+        color: #e0e0e0;
+    }
+}
+
+/* Study mode styles */
+.study-mode {
+    text-align: center;
+}
+
+.study-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.shuffle-indicator {
+    font-size: 0.8em;
+    font-weight: normal;
+    opacity: 0.7;
+}
+
+.study-progress {
+    font-size: 1.2em;
+    margin: 20px 0;
+}
+
+.study-card-container {
+    display: flex;
+    justify-content: center;
+    margin: 40px 0;
+}
+
+.study-card {
+    width: 400px;
+    height: 250px;
+    font-size: 1.5em;
+}
+
+.study-controls {
+    margin: 20px 0;
+}
+
+.study-controls button {
+    margin: 0 10px;
+    padding: 10px 20px;
+}
+
+.study-instructions {
+    margin-top: 40px;
+    font-size: 0.9em;
+    color: #666;
+}
+
+@media (prefers-color-scheme: dark) {
+    .study-instructions {
+        color: #ccc;
+    }
+}
+
+/* Card list styles */
+.card-item {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    margin: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+@media (prefers-color-scheme: dark) {
+    .card-item {
+        border: 1px solid #555;
+    }
+}
+
+.card-preview {
+    flex: 1;
+    display: flex;
+    gap: 10px;
+}
+
+.card-front-preview, .card-back-preview {
+    flex: 1;
+    padding: 5px;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+@media (prefers-color-scheme: dark) {
+    .card-front-preview, .card-back-preview {
+        background-color: #2e2e2e;
+    }
+}
+
+.card-actions button {
+    margin-left: 5px;
+}

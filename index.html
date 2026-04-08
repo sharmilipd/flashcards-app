@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcard App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <div class="app-container">
+            <aside class="sidebar" role="navigation" aria-label="Deck navigation">
+                <h2>Decks</h2>
+                <button id="add-deck-btn" aria-label="Add new deck">Add Deck</button>
+                <ul id="deck-list" role="list" aria-label="List of decks"></ul>
+            </aside>
+            <main class="main" role="main" aria-label="Deck content">
+                <h1>Welcome to Flashcard App</h1>
+                <div id="deck-view"></div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-description">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Add Deck</h2>
+                <button id="modal-close" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modal-description">Enter the name for your new deck.</p>
+                <form id="deck-form">
+                    <label for="deck-name">Deck Name:</label>
+                    <input type="text" id="deck-name" required>
+                    <label for="card-front" id="card-front-label" style="display: none;">Front:</label>
+                    <input type="text" id="card-front" style="display: none;">
+                    <label for="card-back" id="card-back-label" style="display: none;">Back:</label>
+                    <input type="text" id="card-back" style="display: none;">
+                    <button type="submit">Save</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="storage.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
